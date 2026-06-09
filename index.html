@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Integrasi Mudah</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .calculator-box {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-weight: 600;
+        }
+        input [type="text"], input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #eef7ee;
+            border-left: 5px solid #4CAF50;
+            border-radius: 4px;
+            font-size: 18px;
+            color: #333;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-box">
+    <h2>Kalkulator Integrasi</h2>
+    <p style="font-size: 14px; color: #888; text-align: center;">Mengira kamiran tentu untuk fungsi $f(x) = ax^n$</p>
+    
+    <div class="input-group">
+        <label>Pekali, a:</label>
+        <input type="number" id="coefA" value="1" placeholder="Contoh: 3">
+    </div>
+    
+    <div class="input-group">
+        <label>Kuasa, n:</label>
+        <input type="number" id="powerN" value="2" placeholder="Contoh: 2">
+    </div>
+    
+    <div class="input-group">
+        <label>Had Atas (b):</label>
+        <input type="number" id="limitB" value="2">
+    </div>
+    
+    <div class="input-group">
+        <label>Had Bawah (a):</label>
+        <input type="number" id="limitA" value="0">
+    </div>
+    
+    <button onclick="kiraIntegrasi()">Kira Kamiran Tentu</button>
+    
+    <div class="result-box" id="result"></div>
+</div>
+
+<script>
+function kiraIntegrasi() {
+    // f(x) = ax^n
+    let a = parseFloat(document.getElementById('coefA').value);
+    let n = parseFloat(document.getElementById('powerN').value);
+    let b = parseFloat(document.getElementById('limitB').value);
+    let limitA = parseFloat(document.getElementById('limitA').value);
+    
+    if (isNaN(a) || isNaN(n) || isNaN(b) || isNaN(limitA)) {
+        alert("Sila masukkan semua nilai dengan betul.");
+        return;
+    }
+    
+    if (n === -1) {
+        alert("Fungsi ini tidak menyokong n = -1 (Log semula jadi) buat masa ini.");
+        return;
+    }
+    
+    // Kamiran: (a / (n+1)) * x^(n+1)
+    let kuasaBaru = n + 1;
+    let pekaliBaru = a / kuasaBaru;
+    
+    let nilaiB = pekaliBaru * Math.pow(b, kuasaBaru);
+    let nilaiA = pekaliBaru * Math.pow(limitA, kuasaBaru);
+    
+    let jawapan = nilaiB - nilaiA;
+    
+    let resultDiv = document.getElementById('result');
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `
+        <strong>Hasil Kamiran:</strong><br>
+        Fungsi: $\\int_{${limitA}}^{${b}} ${a}x^{${n}} \\, dx$<br>
+        Jawapan: <strong>${jawapan.toFixed(4)}</strong>
+    `;
+}
+</script>
+
+</body>
+</html>
